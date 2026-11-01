@@ -7,6 +7,7 @@ try{await init()}catch(e){$('#load').textContent='Не удалось откры
 async function init(){
  const res=await fetch('/api/catalog');if(!res.ok)throw Error('Реестр недоступен');const catalog=await res.json();
  $('#source-link').href=catalog.source.url;
+ fetch('/api/health').then(r=>r.json()).then(h=>{$('#platform-twin').hidden=h.mode!=='platform'||!h.ditto}).catch(()=>{});
  const host=$('#viewport'),scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x142633,.0018);
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;host.appendChild(renderer.domElement);
  // Studio environment gives curved steel readable reflections at every camera angle.
@@ -87,7 +88,7 @@ async function init(){
  $('#inspect').onclick=()=>inspect(selected);$('#cutaway').onclick=()=>{if(!inspecting)inspect(selected||assets[0]);else{opened=!opened;exploded=false;syncInspection()}};
  $('#pause-animation').onclick=e=>{paused=!paused;e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent=paused?'▶ Продолжить':'Ⅱ Пауза'};
  const selectionBox=new THREE.BoxHelper(undefined,0xc9f1de);selectionBox.material.transparent=true;selectionBox.material.opacity=.8;selectionBox.visible=false;scene.add(selectionBox);
- function select(g){selected=g;$('#inspect').disabled=!g;selectionBox.visible=!!g;$('#equipment-select').value=g?.userData.asset.id||'';$('#asset-code').textContent=g?g.userData.asset.id.split(':')[1].toUpperCase():'ASTANA / CHP–02';document.querySelectorAll('[data-asset]').forEach(b=>b.classList.toggle('active',b.dataset.asset===g?.userData.asset.id));
+ function select(g){selected=g;$('#platform-twin').href='http://127.0.0.1:3000/a/ertis-opentwins-app/twins/'+encodeURIComponent(g?.userData.asset.id||'org.openegiz:astana');$('#inspect').disabled=!g;selectionBox.visible=!!g;$('#equipment-select').value=g?.userData.asset.id||'';$('#asset-code').textContent=g?g.userData.asset.id.split(':')[1].toUpperCase():'ASTANA / CHP–02';document.querySelectorAll('[data-asset]').forEach(b=>b.classList.toggle('active',b.dataset.asset===g?.userData.asset.id));
   if(!g){$('#asset-name').textContent='Вся станция';$('#asset-model').textContent='20 основных агрегатов';$('#asset-icon').textContent='◈';$('#properties').innerHTML='<div class="prop"><span>Энергетические котлы</span><b>8</b></div><div class="prop"><span>Турбоагрегаты</span><b>6</b></div><div class="prop"><span>Водогрейные котлы</span><b>6</b></div>';return}
   selectionBox.setFromObject(g);const a=g.userData.asset;$('#asset-name').textContent=a.name;$('#asset-model').textContent=a.model;$('#asset-icon').textContent=a.type==='turbine'?'◎':'▥';
   let fields=[['Год ввода',a.year],[a.type==='turbine'?'Расход пара по паспорту':'Производительность',a.steam_t_h?`${a.steam_t_h} т/ч`:`${a.heat_gcal_h} Гкал/ч`]];if(a.fuel_t_h)fields.push(['Номинальный расход топлива',`${a.fuel_t_h} т/ч`]);fields.push(['Источник','2022 · таблица 7.1']);$('#properties').innerHTML=fields.map(([k,v])=>`<div class="prop"><span>${k}</span><b>${esc(v)}</b></div>`).join('');

@@ -31,3 +31,5 @@ button:disabled{opacity:.4;cursor:default}#inspection-tools{position:absolute;to
 .process-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 .process-mode .gesture{font-size:9px}.process-mode .gesture:after{content:none}@media(max-width:620px){.process-mode .gesture{font-size:7px}}
+
+.platform-twin:not([hidden]){display:block;padding:10px 0;color:#bce6d6;font-size:11px;text-decoration:none}
