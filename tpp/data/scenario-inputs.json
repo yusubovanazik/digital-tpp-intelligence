@@ -1,0 +1,22 @@
+{
+  "kind": "assumed_scenario_inputs",
+  "not_plant_measurements": true,
+  "parameters": {
+    "steam_kg_s": 100,
+    "pressure_mpa": 13,
+    "temperature_c": 540,
+    "extraction_mpa": 0.25,
+    "condenser_mpa": 0.008,
+    "turbine_efficiency": 0.82,
+    "boiler_efficiency": 0.88,
+    "generator_efficiency": 0.98,
+    "pump_efficiency": 0.8,
+    "lhv_mj_kg": 16,
+    "heat_mw": 80,
+    "ua_mw_k": 3,
+    "ua_fraction": 0.7,
+    "network_water_kg_s": 600,
+    "return_c": 55,
+    "other_aux_mw": 5
+  }
+}

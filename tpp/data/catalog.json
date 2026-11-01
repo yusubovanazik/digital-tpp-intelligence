@@ -1,0 +1,477 @@
+{
+  "station": "ТЭЦ-2 АО «Астана-Энергия»",
+  "snapshot_year": 2022,
+  "kind": "published_reference",
+  "source": {
+    "id": "gov-kz-astana-2022",
+    "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+    "page": 19,
+    "table": "7.1",
+    "period": "2022",
+    "retrieved": "2026-11-01",
+    "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+  },
+  "assets": [
+    {
+      "id": "org.openegiz:astana-b01",
+      "name": "Котёл №1",
+      "type": "boiler",
+      "model": "БКЗ-420-140-5",
+      "year": 1979,
+      "steam_t_h": 420,
+      "fuel_t_h": 71.6,
+      "fuel": "Экибастузский уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-boiler-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-b02",
+      "name": "Котёл №2",
+      "type": "boiler",
+      "model": "БКЗ-420-140-5",
+      "year": 1980,
+      "steam_t_h": 420,
+      "fuel_t_h": 71.6,
+      "fuel": "Экибастузский уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-boiler-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-b03",
+      "name": "Котёл №3",
+      "type": "boiler",
+      "model": "БКЗ-420-140-5",
+      "year": 1983,
+      "steam_t_h": 420,
+      "fuel_t_h": 71.6,
+      "fuel": "Экибастузский уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-boiler-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-b04",
+      "name": "Котёл №4",
+      "type": "boiler",
+      "model": "БКЗ-420-140-5",
+      "year": 1986,
+      "steam_t_h": 420,
+      "fuel_t_h": 71.6,
+      "fuel": "Экибастузский уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-boiler-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-b05",
+      "name": "Котёл №5",
+      "type": "boiler",
+      "model": "БКЗ-420-140-5",
+      "year": 1992,
+      "steam_t_h": 420,
+      "fuel_t_h": 71.6,
+      "fuel": "Экибастузский уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-boiler-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-b06",
+      "name": "Котёл №6",
+      "type": "boiler",
+      "model": "БКЗ-420-140-5А",
+      "year": 2008,
+      "steam_t_h": 420,
+      "fuel_t_h": 71.6,
+      "fuel": "Экибастузский уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-boiler-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-b07",
+      "name": "Котёл №7",
+      "type": "boiler",
+      "model": "Е-550-13,8-560 КТ",
+      "year": 2016,
+      "steam_t_h": 550,
+      "fuel_t_h": 91.1,
+      "fuel": "Экибастузский уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-boiler-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-b08",
+      "name": "Котёл №8",
+      "type": "boiler",
+      "model": "Е-550-13,8-560 КТ",
+      "year": 2021,
+      "steam_t_h": 550,
+      "fuel_t_h": 91.1,
+      "fuel": "Экибастузский уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-boiler-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-t01",
+      "name": "Турбоагрегат №1",
+      "type": "turbine",
+      "model": "ПТ-80/100-130/13",
+      "year": 1979,
+      "steam_t_h": 470,
+      "heat_rating_candidates_gcal_h": [
+        180,
+        167
+      ],
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-turbine-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-t02",
+      "name": "Турбоагрегат №2",
+      "type": "turbine",
+      "model": "ПТ-80/100-130/13",
+      "year": 1980,
+      "steam_t_h": 470,
+      "heat_rating_candidates_gcal_h": [
+        180,
+        167
+      ],
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-turbine-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-t03",
+      "name": "Турбоагрегат №3",
+      "type": "turbine",
+      "model": "ПТ-80/100-130/13",
+      "year": 1983,
+      "steam_t_h": 470,
+      "heat_rating_candidates_gcal_h": [
+        180,
+        167
+      ],
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-turbine-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-t04",
+      "name": "Турбоагрегат №4",
+      "type": "turbine",
+      "model": "Т-120/130-130-8",
+      "year": 2006,
+      "steam_t_h": 515,
+      "heat_rating_candidates_gcal_h": [
+        188,
+        180
+      ],
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-turbine-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-t05",
+      "name": "Турбоагрегат №5",
+      "type": "turbine",
+      "model": "Т-120/130-130-8 МО",
+      "year": 2015,
+      "steam_t_h": 520,
+      "heat_rating_candidates_gcal_h": [
+        188,
+        180
+      ],
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-turbine-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-t06",
+      "name": "Турбоагрегат №6",
+      "type": "turbine",
+      "model": "Т-120/130-130-8 МО",
+      "year": 2021,
+      "steam_t_h": 521,
+      "heat_rating_candidates_gcal_h": [
+        188,
+        180
+      ],
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-turbine-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-hw01",
+      "name": "Водогрейный котёл №1",
+      "type": "hot_water_boiler",
+      "model": "КВ-Т-139,6-150",
+      "year": 2012,
+      "heat_gcal_h": 120,
+      "heat_mw_published": 139.6,
+      "fuel": "Природный газ; резерв — уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-water-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-hw02",
+      "name": "Водогрейный котёл №2",
+      "type": "hot_water_boiler",
+      "model": "КВ-Т-139,6-150",
+      "year": 2012,
+      "heat_gcal_h": 120,
+      "heat_mw_published": 139.6,
+      "fuel": "Природный газ; резерв — уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-water-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-hw03",
+      "name": "Водогрейный котёл №3",
+      "type": "hot_water_boiler",
+      "model": "КВ-Т-139,6-150",
+      "year": 2012,
+      "heat_gcal_h": 120,
+      "heat_mw_published": 139.6,
+      "fuel": "Природный газ; резерв — уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-water-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-hw04",
+      "name": "Водогрейный котёл №4",
+      "type": "hot_water_boiler",
+      "model": "КВ-Т-139,6-150",
+      "year": 2012,
+      "heat_gcal_h": 120,
+      "heat_mw_published": 139.6,
+      "fuel": "Природный газ; резерв — уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-water-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-hw05",
+      "name": "Водогрейный котёл №5",
+      "type": "hot_water_boiler",
+      "model": "КВ-Т-139,6-150",
+      "year": 2016,
+      "heat_gcal_h": 120,
+      "heat_mw_published": 139.6,
+      "fuel": "Природный газ; резерв — уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-water-shop",
+      "status": "unknown",
+      "links": []
+    },
+    {
+      "id": "org.openegiz:astana-hw06",
+      "name": "Водогрейный котёл №6",
+      "type": "hot_water_boiler",
+      "model": "КВ-Т-139,6-150",
+      "year": 2016,
+      "heat_gcal_h": 120,
+      "heat_mw_published": 139.6,
+      "fuel": "Природный газ; резерв — уголь",
+      "source": {
+        "id": "gov-kz-astana-2022",
+        "url": "https://www.gov.kz/uploads/2023/1/25/e3061626bad70a13f29f662a7842308b_original.12218364.pdf",
+        "page": 19,
+        "table": "7.1",
+        "period": "2022",
+        "retrieved": "2026-11-01",
+        "sha256": "d8e187ad1001dc8e11f84ff5de5f14efc340f6f522820a8b1de3d8f7e19ad994"
+      },
+      "parent": "org.openegiz:astana-water-shop",
+      "status": "unknown",
+      "links": []
+    }
+  ],
+  "data_gaps": [
+    "Нет оперативной телеметрии и архива режимов",
+    "Нет подтверждённой схемы коллекторов и присоединений",
+    "Нет паспортов подогревателей, насосов и электрической сети",
+    "Тепловая мощность турбин в таблице неоднозначна",
+    "Единицы расхода газа в таблице не согласованы с заголовком"
+  ],
+  "topology_status": "Department hierarchy confirmed; process topology requires engineering drawings",
+  "live_measurements": false
+}
