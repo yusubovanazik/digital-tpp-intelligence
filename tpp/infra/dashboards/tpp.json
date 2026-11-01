@@ -1,1 +1,208 @@
-{"uid": "tpp-monitoring", "title": "OpenEgiz / TPP ó ÔÓ‰Ú‚ÂÊ‰∏ÌÌ‡ˇ ÚÂÎÂÏÂÚËˇ", "schemaVersion": 39, "version": 1, "refresh": "10s", "time": {"from": "now-6h", "to": "now"}, "panels": [{"id": 1, "title": "œ‡ ó ËÁÏÂÂÌËˇ, Ú/˜", "type": "timeseries", "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}, "datasource": {"type": "influxdb", "uid": "tpp-influx"}, "targets": [{"refId": "A", "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"tpp\" and r.metric == \"steam_t_h\" and r.kind == \"measured\")"}], "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}}, {"id": 2, "title": "“ÓÔÎË‚Ó ó ËÁÏÂÂÌËˇ, Ú/˜", "type": "timeseries", "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}, "datasource": {"type": "influxdb", "uid": "tpp-influx"}, "targets": [{"refId": "A", "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"tpp\" and r.metric == \"fuel_t_h\" and r.kind == \"measured\")"}], "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}}, {"id": 3, "title": "›ÎÂÍÚË˜ÂÒÍ‡ˇ ÏÓ˘ÌÓÒÚ¸ ó ËÁÏÂÂÌËˇ", "type": "timeseries", "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8}, "datasource": {"type": "influxdb", "uid": "tpp-influx"}, "targets": [{"refId": "A", "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"tpp\" and r.metric == \"power_mw\" and r.kind == \"measured\")"}], "fieldConfig": {"defaults": {"unit": "powerMW"}, "overrides": []}}, {"id": 4, "title": "“ÂÔÎÓ‚‡ˇ ÏÓ˘ÌÓÒÚ¸ ó ËÁÏÂÂÌËˇ", "type": "timeseries", "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8}, "datasource": {"type": "influxdb", "uid": "tpp-influx"}, "targets": [{"refId": "A", "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"tpp\" and r.metric == \"heat_mw\" and r.kind == \"measured\")"}], "fieldConfig": {"defaults": {"unit": "powerMW"}, "overrides": []}}]}
+{
+  "uid": "tpp-monitoring",
+  "title": "OpenEgiz / TPP - Monitoring and integration",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Steam - measured, t/h",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "tpp-influx"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"tpp\" and r.metric == \"steam_t_h\" and r.kind == \"measured\")"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "Fuel - measured, t/h",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 11,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "tpp-influx"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"tpp\" and r.metric == \"fuel_t_h\" and r.kind == \"measured\")"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Electric power - measured, MW",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "tpp-influx"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"tpp\" and r.metric == \"power_mw\" and r.kind == \"measured\")"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "powerMW"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "Heat - measured, MW",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "tpp-influx"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"tpp\" and r.metric == \"heat_mw\" and r.kind == \"measured\")"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "powerMW"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "title": "INTEGRATION TEST - synthetic steam, t/h",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 3,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "tpp-influx"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"tpp\" and r.metric == \"steam_t_h\" and r.kind == \"synthetic\")"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "showPoints": "always",
+            "pointSize": 7,
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "Ditto -> MQTT -> Telegraf events",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "tpp-influx"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"tpp\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"opentwins_events\" and r._field == \"revision\")"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "text",
+      "title": "TPP integration",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 3
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**OpenEgiz / –¢–≠–¶-2** ¬∑ 24 —Ü–∏—Ñ—Ä–æ–≤—ã—Ö –æ–±—ä–µ–∫—Ç–∞: —Å—Ç–∞–Ω—Ü–∏—è, 3 —Ü–µ—Ö–∞, 20 –∞–≥—Ä–µ–≥–∞—Ç–æ–≤.\n\n–í –≤–µ—Ä—Ö–Ω–µ–º –≥—Ä–∞—Ñ–∏–∫–µ ‚Äî **—Å–∏–Ω—Ç–µ—Ç–∏—á–µ—Å–∫–∏–µ –¥–∞–Ω–Ω—ã–µ –ø—Ä–æ–≤–µ—Ä–∫–∏ –∏–Ω—Ç–µ–≥—Ä–∞—Ü–∏–∏**. –ü–∞–Ω–µ–ª–∏ –∏–∑–º–µ—Ä–µ–Ω–∏–π –Ω–∏–∂–µ –ø—É—Å—Ç—ã, –ø–æ–∫–∞ –Ω–µ –ø–æ–¥–∫–ª—é—á–µ–Ω—ã –¥–∞—Ç—á–∏–∫–∏ —Å—Ç–∞–Ω—Ü–∏–∏. [3D –∏ —Ä–∞—Å—á—ë—Ç—ã](http://127.0.0.1:8097/) ¬∑ [–î–≤–æ–π–Ω–∏–∫–∏ OpenEgiz](/a/ertis-opentwins-app/twins/org.openegiz:astana)"
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "TPP - 3D and calculations",
+      "url": "http://127.0.0.1:8090",
+      "type": "link",
+      "targetBlank": true
+    },
+    {
+      "title": "OpenTwins - twins",
+      "url": "/a/ertis-opentwins-app/twins",
+      "type": "link"
+    }
+  ]
+}
