@@ -1,0 +1,162 @@
+{
+  "started": "2026-11-01T18:42:33.617093+00:00",
+  "deployment": "existing OpenEgiz",
+  "base_url": "http://127.0.0.1:8097",
+  "checks": [
+    {
+      "name": "TPP catalog: 20 assets",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Ditto hierarchy: station, 3 departments, 20 assets",
+      "passed": true,
+      "detail": {
+        "things": 24,
+        "root": "org.openegiz:astana"
+      }
+    },
+    {
+      "name": "TPP reads 20 twins from Ditto",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Extended API returns TPP station",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Grafana OpenTwins plugin enabled",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Grafana TPP datasource healthy",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Grafana TPP dashboard installed",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "MQTT -> Ditto exact test record",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "API history confirms platform persistence",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "InfluxDB contains labelled synthetic value",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Native OpenEgiz: Ditto -> MQTT events -> Telegraf -> InfluxDB",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Older sample persisted",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Older sample does not replace current twin",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "MQTT duplicate is not duplicated in history",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "calculate report synchronized to Ditto",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "scenario report synchronized to Ditto",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "heater-study report synchronized to Ditto",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "optimization report synchronized to Ditto",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Platform health: MQTT, Ditto, Influx; queue empty",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "HTTP asset /",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "HTTP asset /static/plant.html",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "HTTP asset /static/process.js",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "HTTP asset /static/heater.html",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "HTTP asset /static/vendor/three.module.min.js",
+      "passed": true,
+      "detail": true
+    }
+  ],
+  "synthetic_records": [
+    {
+      "id": "acceptance-80d7565f57824ebcac70cde0e9a8208e",
+      "asset_id": "org.openegiz:astana-b01",
+      "metric": "steam_t_h",
+      "unit": "t/h",
+      "value": 123.45,
+      "timestamp": "2026-11-01T18:42:34.135997+00:00",
+      "source": "explicit OpenEgiz integration acceptance test",
+      "kind": "synthetic"
+    },
+    {
+      "id": "acceptance-old-70e9e4af638245d1ac5618fabb688cdd",
+      "asset_id": "org.openegiz:astana-b01",
+      "metric": "steam_t_h",
+      "unit": "t/h",
+      "value": 98.76,
+      "timestamp": "2026-11-01T18:42:04.135997+00:00",
+      "source": "explicit OpenEgiz integration acceptance test",
+      "kind": "synthetic"
+    }
+  ],
+  "completed": "2026-11-01T18:42:53.009834+00:00",
+  "passed": true,
+  "container_recreation": {
+    "passed": true,
+    "check": "Previously synchronized history survived container recreation",
+    "record_ids": [
+      "acceptance-9b347b8395a04427bd4ace1979319cae",
+      "acceptance-old-25871f026f7b40f984e3c2be16327f9a"
+    ]
+  }
+}

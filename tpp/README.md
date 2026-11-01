@@ -4,44 +4,60 @@
 Реестр основан на публичном документе **ТЭЦ-2 АО «Астана-Энергия», состав за 2022 год**.
 Найденные данные являются историческими паспортными сведениями, а не оперативной телеметрией.
 
-## Статус поставки
+## Проверенный запуск в OpenEgiz
 
-Проверено: 22 теста Python, синтаксис JavaScript, `docker compose config`, локальный HTTP-сервис.
-Полный контейнерный запуск **не проверен**: доступ к Docker Engine в среде разработки запрещён.
-Это не прошедший приёмку промышленный цифровой двойник. Подробности и незакрытые требования — в `SUBMISSION.md`.
+01.11.2026 приложение развёрнуто в существующей локальной Docker-платформе
+OpenEgiz. Пройдены **24 Python-теста и 24 сквозные интеграционные проверки**.
+24 объекта доступны в OpenTwins: станция, 3 цеха, 20 агрегатов.
+Проверены MQTT → Ditto → InfluxDB, штатная цепочка событий Ditto → MQTT →
+Telegraf → InfluxDB, Grafana и сохранение истории после пересоздания контейнера.
+Расчёты цикла, сценариев, очистки подогревателя и оптимизации записываются в Ditto.
+Отчёт: [PLATFORM_VERIFICATION.json](PLATFORM_VERIFICATION.json).
 
-## Запуск полного стека
+### Подключение к существующей платформе
 
-Требуются Docker Desktop с Linux containers и Docker Compose v2. Рекомендуется выделить Docker не менее 6 ГБ памяти.
-Из корня этого репозитория:
+Проверенная конфигурация: Docker Compose, сеть `openegiz_default`, сервисы
+`ditto-nginx`, `mosquitto`, `influxdb`; Ditto 3.3.7, InfluxDB 2.7.4,
+Grafana 12.3.0, плагин OpenTwins 2.0.2, Extended API и Telegraf 1.37.
+Платформа должна быть запущена. Это локальная установка на компьютере,
+не публичный облачный адрес и не подключение к промышленной АСУ ТП.
 
-```powershell
-cd tpp
-docker compose config --quiet
-docker compose up -d --build
-docker compose ps
-docker compose logs -f tpp
-```
-
-Первый старт Ditto может занять несколько минут. Мост повторяет подключение и создаёт отсутствующие объекты, сохраняя существующие.
-
-- Инженерный интерфейс: http://localhost:8090
-- OpenAPI: http://localhost:8090/docs
-- Ditto: http://localhost:8081/api/2/things/org.openegiz:astana-b01 (заголовок `x-ditto-pre-authenticated: nginx:ditto`)
-- Grafana: http://localhost:3000/d/tpp-monitoring
-- InfluxDB: http://localhost:8086
-- MQTT: localhost:1883
-
-Учётная запись Grafana и InfluxDB для локального стенда: `engineer`, пароль `local-development-password`.
-Переопределения: `GRAFANA_PASSWORD`, `INFLUX_PASSWORD`, `INFLUX_TOKEN` в файле `.env` рядом с Compose.
-Все опубликованные порты привязаны к loopback. Предаутентификация Ditto и анонимный локальный MQTT предназначены только для изолированного стенда.
-Для промышленного подключения нужны аутентифицированный брокер, TLS, роли, сетевое разделение и организационные права инженеров.
-
-Остановка с сохранением данных:
+Из каталога `tpp`, один раз:
 
 ```powershell
-docker compose down
+python -m pip install -r requirements.txt
+python attach_platform.py --platform-env "C:\path\to\openegiz\.env"
+docker compose -f compose.platform.yaml up -d --build
+docker compose -f compose.platform.yaml ps
+python verify_platform.py --platform-env "C:\path\to\openegiz\.env" --url http://127.0.0.1:8097 --output PLATFORM_VERIFICATION.json
 ```
+
+Файл платформы должен содержать `DITTO_PASSWORD`, `INFLUXDB_TOKEN` и
+`GRAFANA_ADMIN_PASSWORD`; организация Influx — `opentwins`.
+Подготовка создаёт отдельный bucket `tpp`, ограниченный им токен,
+источник данных и dashboard. Пароли сохраняются только в локальном
+игнорируемом `.env.platform`; не отправляйте его в GitHub.
+Скрипт проверки публикует явно помеченные **синтетические** записи и сохраняет
+проверочные расчёты. Их график отделён от реальных измерений.
+
+- Приложение и 3D: http://127.0.0.1:8097/ (8098 — дополнительный адрес).
+- OpenTwins: http://127.0.0.1:3000/a/ertis-opentwins-app/twins
+- Grafana: http://127.0.0.1:3000/d/tpp-monitoring
+- API: http://127.0.0.1:8097/docs
+
+Вход в Grafana — существующая учётная запись вашей платформы.
+Из карточки агрегата в 3D можно открыть соответствующий объект OpenEgiz.
+Повторный запуск: `docker compose -f compose.platform.yaml up -d`.
+Остановка только TPP с сохранением истории: `docker compose -f compose.platform.yaml stop`.
+Постоянная история находится в Docker volume `openegiz-tpp_tpp-data`.
+
+`compose.yaml` сохранён как отдельный автономный пример Ditto 3.6.0.
+Он **не является проверенным вариантом этой установки**; не запускайте его
+параллельно с `compose.platform.yaml` (совпадает имя проекта).
+
+Реальная телеметрия станции пока не подключена. Паспортный каталог исторический;
+геометрия и анимация иллюстративные. Валидация модели на эксплуатационных данных
+и промышленная приёмка не проводились. Подробности — в `SUBMISSION.md`.
 
 ## Проверенный локальный режим без платформы
 
@@ -78,7 +94,7 @@ TPP_DB=<persistent-path>/state.sqlite
 ```
 
 `TPP_OFFLINE` должен отсутствовать. Для MQTT с обязательной аутентификацией адаптер надо расширить перед подключением; текущая конфигурация соответствует анонимному брокеру в исходном OpenEgiz.
-Сервис создаёт отдельную политику `org.openegiz:astana-policy`. Старые двойники, политики, MQTT connections и Telegraf не перезаписываются.
+Сервис создаёт отдельную политику `org.openegiz:astana-policy`. Существующие двойники сохраняются. Политика TPP создаётся/обновляется; чужие политики, MQTT connections и Telegraf не изменяются.
 TPP использует отдельные темы `tpp/telemetry/+` и прямой мост в Ditto, чтобы не пересекаться с исходным `telemetry/#` и его Ditto protocol envelopes. Результаты привязываются к двойникам через отдельные features; текущие измерения не подменяются сценариями.
 
 ## Реальные измерения
@@ -112,7 +128,7 @@ docker compose config --quiet
 .venv\Scripts\python smoke.py
 ```
 
-Он проверяет MQTT, значение в Ditto, запись в InfluxDB и историю API. Тест не выдаёт запись за измерение станции. В текущей среде этот тест не запускался из-за недоступности Docker Engine.
+Это сокращённый тест. Для проверенной установки используйте `verify_platform.py` из раздела выше: полный отчёт содержит 24 успешные проверки и помеченные синтетические записи.
 
 ## Типовой инженерный сеанс
 

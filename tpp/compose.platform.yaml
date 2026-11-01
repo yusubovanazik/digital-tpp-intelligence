@@ -1,0 +1,31 @@
+# Attach the TPP application to an already running OpenEgiz deployment.
+name: openegiz-tpp
+services:
+  tpp:
+    build: .
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:8098:8090
+      - 127.0.0.1:8097:8090
+    env_file: .env.platform
+    environment:
+      TPP_DB: /data/state.sqlite
+      DITTO_URL: http://ditto-nginx:80
+      DITTO_USER: ditto
+      MQTT_HOST: mosquitto
+      INFLUX_URL: http://influxdb:8086
+    volumes:
+      - tpp-data:/data
+    networks:
+      - openegiz
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8090/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  openegiz:
+    external: true
+    name: openegiz_default
+volumes:
+  tpp-data:

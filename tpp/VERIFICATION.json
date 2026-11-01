@@ -1,7 +1,7 @@
 {
   "date": "2026-11-01",
   "python_tests": {
-    "passed": 22,
+    "passed": 24,
     "command": "python -m pytest tests -q"
   },
   "compose_config": "passed",
@@ -14,7 +14,7 @@
     "joint heat/power dispatch",
     "report history"
   ],
-  "docker_full_stack": "NOT RUN: Docker Engine access denied",
+  "docker_full_stack": "PASS: deployed into existing OpenEgiz via compose.platform.yaml; standalone compose.yaml not tested",
   "plant_validation": "NOT PERFORMED: no operational archive",
   "live_measurements": "NOT CONNECTED",
   "three_js": "0.170.0, locally vendored, MIT",
@@ -100,5 +100,20 @@
     ],
     "physics": "no new thermodynamic or transient solver; flows and timings illustrative",
     "python_tests": "backend unchanged; previous 22-pass result retained, not rerun"
+  },
+  "platform_integration": {
+    "passed": true,
+    "checks": 24,
+    "report": "PLATFORM_VERIFICATION.json",
+    "history_survives_container_recreation": true,
+    "browser_verified": [
+      "OpenTwins station and 3 departments",
+      "boiler twin and labelled synthetic record",
+      "3D asset link to OpenTwins",
+      "process animation",
+      "Thermal Lab",
+      "Grafana synthetic graph"
+    ],
+    "live_plant_telemetry": false
   }
 }

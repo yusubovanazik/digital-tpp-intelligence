@@ -2,4 +2,6 @@ __pycache__/
 .pytest_cache/
 *.sqlite*
 .env
+.env.*
 .venv/
+infra/plugins/

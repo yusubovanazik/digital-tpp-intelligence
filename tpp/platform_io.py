@@ -41,12 +41,13 @@ def bootstrap():
     policy={'entries':{'engineers':{'subjects':{os.environ.get('DITTO_SUBJECT','nginx:ditto'):{'type':'OpenEgiz TPP service'}},'resources':{'thing:/':{'grant':['READ','WRITE'],'revoke':[]},'policy:/':{'grant':['READ','WRITE'],'revoke':[]}}}}}
     ditto('PUT','policies/org.openegiz:astana-policy',json=policy)
     parents=[('org.openegiz:astana','station',None)]+[(f'org.openegiz:astana-{s}-shop','department','org.openegiz:astana') for s in ('boiler','turbine','water')]
+    names={'org.openegiz:astana':'Астанинская ТЭЦ-2','org.openegiz:astana-boiler-shop':'Котельный цех','org.openegiz:astana-turbine-shop':'Турбинный цех','org.openegiz:astana-water-shop':'Водогрейный цех'}
     objects=[{'id':i,'type':t,'parent':p,'status':'unknown','snapshot_year':2022} for i,t,p in parents]+CATALOG['assets']
     for a in objects:
         try: ditto('GET','things/'+a['id'])
         except requests.HTTPError as e:
             if e.response.status_code != 404: raise
-            attrs={**a,'_parents':[a['parent']] if a.get('parent') else [],'data_kind':'published_reference','model_status':'not_validated'}
+            attrs={**a,'_parents':a.get('parent'),'_isType':False,'name':a.get('name',names.get(a['id'],a['id'])),'data_kind':'published_reference','model_status':'not_validated'}
             ditto('PUT','things/'+a['id'],json={'policyId':'org.openegiz:astana-policy','attributes':attrs,'features':{}})
 
 def validate_record(r):
