@@ -1,7 +1,7 @@
 {
   "date": "2026-11-01",
   "python_tests": {
-    "passed": 24,
+    "passed": 26,
     "command": "python -m pytest tests -q"
   },
   "compose_config": "passed",
@@ -112,8 +112,10 @@
       "3D asset link to OpenTwins",
       "process animation",
       "Thermal Lab",
-      "Grafana synthetic graph"
+      "Grafana synthetic graph",
+      "heater result confirms actual Ditto synchronization"
     ],
-    "live_plant_telemetry": false
+    "live_plant_telemetry": false,
+    "idle_connection_probe": "Authenticated read probe every 30 seconds, including after restart without new samples"
   }
 }

@@ -86,6 +86,24 @@ def sync_record(r):
     with connect() as c:
         c.execute('INSERT INTO latest VALUES (?,?,?) ON CONFLICT(asset_id,metric) DO UPDATE SET timestamp=MAX(timestamp,excluded.timestamp)',(aid,state_key,r['timestamp']))
 
+def check_connections():
+    """Refresh idle connection status without creating fake telemetry."""
+    errors=[]
+    try:
+        ditto('GET','things/org.openegiz:astana')
+        health['ditto']=True
+    except requests.RequestException:
+        health['ditto']=False; errors.append('Ditto unavailable')
+    try:
+        r=requests.post(INFLUX+'/api/v2/query',
+            params={'org':os.environ.get('INFLUX_ORG','openegiz')},
+            headers={'Authorization':'Token '+TOKEN,'Accept':'application/csv'},
+            json={'query':'from(bucket: '+json.dumps(os.environ.get('INFLUX_BUCKET','tpp'))+') |> range(start: -1m) |> limit(n: 1)'},timeout=8)
+        r.raise_for_status(); health['influx']=True
+    except requests.RequestException:
+        health['influx']=False; errors.append('InfluxDB unavailable')
+    return errors
+
 def worker(stop):
     client=mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,client_id='openegiz-tpp-bridge',manual_ack=True)
     def on_connect(c,u,f,rc,p):
@@ -100,8 +118,12 @@ def worker(stop):
     client.on_connect=on_connect; client.on_message=on_message
     client.on_disconnect=lambda *a:health.update(mqtt=False)
     client.connect_async(os.environ.get('MQTT_HOST','localhost'),int(os.environ.get('MQTT_PORT','1883')),60); client.loop_start()
-    bootstrapped=False
+    bootstrapped=False; next_probe=0
     while not stop.wait(2):
+        if time.monotonic()>=next_probe:
+            errors=check_connections()
+            health['last_error']='; '.join(errors) or None
+            next_probe=time.monotonic()+30
         try:
             if not bootstrapped: bootstrap(); bootstrapped=True
             with connect() as c: rows=c.execute('SELECT * FROM inbox WHERE done=0 LIMIT 100').fetchall()
@@ -113,7 +135,6 @@ def worker(stop):
                 p=json.loads(row['payload']); aid=p.get('asset_id','org.openegiz:astana')
                 ditto('PUT',f'things/{aid}/features/{row["kind"]}_latest',json={'properties':{'id':row['id'],'timestamp':row['created'],'result':p}})
                 with connect() as c: c.execute('UPDATE journal SET synced=1 WHERE id=?',(row['id'],))
-            health['last_error']=None
         except Exception as e:
             health['last_error']=str(e); health['ditto']=False
             logging.warning('Platform retry: %s',e)

@@ -1,5 +1,5 @@
 {
-  "started": "2026-11-01T18:42:33.617093+00:00",
+  "started": "2026-11-01T18:51:51.223088+00:00",
   "deployment": "existing OpenEgiz",
   "base_url": "http://127.0.0.1:8097",
   "checks": [
@@ -129,27 +129,27 @@
   ],
   "synthetic_records": [
     {
-      "id": "acceptance-80d7565f57824ebcac70cde0e9a8208e",
+      "id": "acceptance-32a6e18feb17473ea05d3a8d457f86a9",
       "asset_id": "org.openegiz:astana-b01",
       "metric": "steam_t_h",
       "unit": "t/h",
       "value": 123.45,
-      "timestamp": "2026-11-01T18:42:34.135997+00:00",
+      "timestamp": "2026-11-01T18:51:51.736686+00:00",
       "source": "explicit OpenEgiz integration acceptance test",
       "kind": "synthetic"
     },
     {
-      "id": "acceptance-old-70e9e4af638245d1ac5618fabb688cdd",
+      "id": "acceptance-old-eacc4ac82a5042999b202e8fb969add4",
       "asset_id": "org.openegiz:astana-b01",
       "metric": "steam_t_h",
       "unit": "t/h",
       "value": 98.76,
-      "timestamp": "2026-11-01T18:42:04.135997+00:00",
+      "timestamp": "2026-11-01T18:51:21.736686+00:00",
       "source": "explicit OpenEgiz integration acceptance test",
       "kind": "synthetic"
     }
   ],
-  "completed": "2026-11-01T18:42:53.009834+00:00",
+  "completed": "2026-11-01T18:52:12.690395+00:00",
   "passed": true,
   "container_recreation": {
     "passed": true,
