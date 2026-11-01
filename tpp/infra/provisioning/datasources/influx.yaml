@@ -1,0 +1,13 @@
+apiVersion: 1
+datasources:
+- access: proxy
+  jsonData:
+    defaultBucket: tpp
+    organization: openegiz
+    version: Flux
+  name: OpenEgiz TPP
+  secureJsonData:
+    token: $INFLUX_TOKEN
+  type: influxdb
+  uid: tpp-influx
+  url: http://influxdb:8086
