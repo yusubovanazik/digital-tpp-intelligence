@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-01",
+  "python_tests": {
+    "passed": 22,
+    "command": "python -m pytest tests -q"
+  },
+  "compose_config": "passed",
+  "javascript_syntax": "passed",
+  "browser_verified": [
+    "overview",
+    "cycle calculation and persistence",
+    "three cleaning scenarios",
+    "nominal boiler dispatch",
+    "joint heat/power dispatch",
+    "report history"
+  ],
+  "docker_full_stack": "NOT RUN: Docker Engine access denied",
+  "plant_validation": "NOT PERFORMED: no operational archive",
+  "live_measurements": "NOT CONNECTED",
+  "three_js": "0.170.0, locally vendored, MIT",
+  "3d_browser_verified": [
+    "WebGL scene rendering",
+    "catalog selection and reference properties",
+    "transparent shells toggle",
+    "illustrative flow toggle and disclaimer",
+    "wheel zoom and camera reset",
+    "no browser console errors"
+  ],
+  "3d_spatial_v2_verified": [
+    "material rendering",
+    "night lighting",
+    "technical drawing",
+    "four named camera views",
+    "turbine reference card",
+    "direct raycast selection of turbine 4",
+    "illustrative cutaway",
+    "shell and flow toggles",
+    "plan view",
+    "PNG download: image inspected, nonblank",
+    "JavaScript syntax"
+  ],
+  "heater_lab_verified": [
+    "WebGL render and metal materials",
+    "synchronized exploded view",
+    "calculated thermal layer and common scale",
+    "115 MW infeasible/feasible comparison",
+    "80 MW equal-service comparison with zero fuel saving",
+    "stale result locks export and thermal layer",
+    "JSON download inspected",
+    "no browser console errors"
+  ],
+  "heater_model_limits": "Illustrative geometry and assumed inputs; steady state; no plant validation, CFD, cost/outage economics or measured post-cleaning verification",
+  "detailed_station_v3": {
+    "assets": {
+      "boiler": 8,
+      "turbine": 6,
+      "hot_water_boiler": 6
+    },
+    "browser_verified": [
+      "station WebGL rendering",
+      "direct raycast selection of turbine 4",
+      "isolated inspection and camera transition",
+      "boiler 1 cutaway",
+      "turbine 4 cutaway",
+      "hot-water boiler 6 cutaway",
+      "direct raycast selection of boiler steam drum",
+      "component descriptions",
+      "boiler and turbine exploded assemblies",
+      "exterior mode",
+      "pause/resume",
+      "night materials",
+      "wireframe mode",
+      "return to complete station",
+      "PNG export downloaded and inspected",
+      "no console errors"
+    ],
+    "javascript_syntax": "plant.js and equipment.js passed",
+    "python_tests": "Previous 22-test result retained; backend unchanged; not rerun for this visual change",
+    "geometry": "Original illustrative assemblies, not manufacturer CAD",
+    "motion": "Illustrative, slowed, not telemetry or transient simulation"
+  },
+  "process_visualization": {
+    "url": "/static/plant.html?process=1",
+    "model": "illustrative explanatory CHP cycle, not actual station connections",
+    "steps": 8,
+    "verified": [
+      "all eight step titles and counters",
+      "3D label click",
+      "camera focus and colored routes",
+      "automatic step advance",
+      "pause holds current step",
+      "resume",
+      "previous and next",
+      "automatic completion returns to whole cycle",
+      "all eight markers visible without overlap in final overview",
+      "return to station and turbine inspection",
+      "re-enter process mode",
+      "no browser console errors",
+      "JavaScript syntax"
+    ],
+    "physics": "no new thermodynamic or transient solver; flows and timings illustrative",
+    "python_tests": "backend unchanged; previous 22-pass result retained, not rerun"
+  }
+}

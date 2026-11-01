@@ -1,0 +1,35 @@
+{
+  "discussion": "https://github.com/openegiz-contest/openegiz-contest.github.io/discussions/6",
+  "list_kind": "Finalists; this discussion does not establish final prize rankings.",
+  "reviewed_screenshots": [
+    {
+      "team": "Alinkali",
+      "url": "https://github.com/openegiz-contest/qualifying-results/blob/main/solutions/team-041/screenshots/gpt-6-astra/baseline-3d.png",
+      "observations": [
+        "cyan technical rendering",
+        "object labels",
+        "spatial view controls"
+      ]
+    },
+    {
+      "team": "hard skills",
+      "url": "https://github.com/openegiz-contest/qualifying-results/blob/main/solutions/team-100/screenshots/gpt-6-astra/normal-diorama.png",
+      "observations": [
+        "site diorama",
+        "spatial process labels",
+        "information panel beside model"
+      ]
+    },
+    {
+      "team": "Только я",
+      "url": "https://github.com/openegiz-contest/qualifying-results/blob/main/solutions/team-053/screenshots/gpt-6-astra/baseline-mine.png",
+      "observations": [
+        "surface and subsurface layers",
+        "named camera views",
+        "object context"
+      ]
+    }
+  ],
+  "implementation": "Original procedural geometry, layout and code. No competitor assets or source code incorporated.",
+  "comparison_limit": "Qualitative visual reference review; no claim of contest superiority, benchmark victory or equivalent platform validation."
+}
